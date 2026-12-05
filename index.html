@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScamDetection | Check a suspicious message</title>
+  <meta name="description" content="Paste a suspicious message or upload a screenshot and see why it might be a scam.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">ScamDetection</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
+      <nav aria-label="Main">
+        <ul class="nav-list" id="nav-list">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="analyse.html">Check a message</a></li>
+          <li><a href="learn.html">Learn</a></li>
+          <li><a href="chatbot.html">Ask the chatbot</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="wrap hero">
+        <div>
+          <h1>Not sure if a message is real? Check it first.</h1>
+          <p>Paste the text or upload a screenshot. We point out what looks suspicious and tell you what to do next.</p>
+          <div class="hero-actions">
+            <a class="btn" href="analyse.html">Check a message</a>
+            <a class="btn btn-outline" href="learn.html">Learn about scams</a>
+          </div>
+        </div>
+
+        <!-- Example of what the tool does: shows flagged phrases in a sample scam SMS -->
+        <div class="demo" role="group" aria-labelledby="demo-title">
+          <p class="demo-label" id="demo-title">Example: a message we checked</p>
+          <p class="sms">
+            "Your parcel is on hold. <mark>Pay $2.10 within 12 hours</mark> or it will be returned.
+            Confirm your NRIC and card number at <mark>sg-post-delivery.top/pay</mark>"
+          </p>
+          <ul class="reasons">
+            <li>Creates pressure with a short deadline</li>
+            <li>The link is not an official postal website</li>
+            <li>Asks for your ID and card details</li>
+          </ul>
+          <p class="verdict">Likely a scam. Do not click the link.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li><div><h3>Add the message</h3><p>Paste the text, or upload a screenshot of an SMS, email or chat.</p></div></li>
+          <li><div><h3>See what looks wrong</h3><p>The tool highlights warning signs and explains each one in plain language.</p></div></li>
+          <li><div><h3>Know what to do</h3><p>Get clear next steps, such as who to contact to verify the message.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="more-title">
+      <div class="wrap">
+        <h2 id="more-title">More ways to stay safe</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Learning centre</h3>
+            <p>Read about common scam types and test yourself with a short quiz.</p>
+            <a href="learn.html">Go to the learning centre</a>
+          </article>
+          <article class="card">
+            <h3>Scam chatbot</h3>
+            <p>Ask questions about scams and get answers from trusted sources.</p>
+            <a href="chatbot.html">Ask a question</a>
+          </article>
+          <article class="card">
+            <h3>Tell us what you think</h3>
+            <p>Your anonymous feedback helps us improve the site.</p>
+            <a href="feedback.html">Give feedback</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="notice">
+          <p><strong>Important:</strong> AI can make mistakes. If you are unsure, contact the organisation using its official number or website. We do not keep your messages or screenshots.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>ScamDetection is a student project by team We can do it!, C240 AI Essentials and Innovations, Republic Polytechnic.</p>
+      <p>Results are guidance only, not professional advice.</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+</body>
+</html>
