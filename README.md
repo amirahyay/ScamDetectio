@@ -1,6 +1,6 @@
 # ScamDetectio
 
-## Pages and owners
+## Pages
 | Page            | File            |
 |-----------------|-----------------|
 | Home            | `index.html`    |
