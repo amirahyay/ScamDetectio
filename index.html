@@ -20,6 +20,7 @@
           <li><a href="analyse.html">Check a message</a></li>
           <li><a href="learn.html">Learn</a></li>
           <li><a href="chatbot.html">Ask the chatbot</a></li>
+          <li><a href="about.html">About us</a></li>
           <li><a href="feedback.html">Feedback</a></li>
         </ul>
       </nav>
@@ -27,7 +28,7 @@
   </header>
 
   <main id="main">
-    <section class="section">
+    <section class="section hero-band">
       <div class="wrap hero">
         <div>
           <h1>Not sure if a message is real? Check it first.</h1>
@@ -36,21 +37,57 @@
             <a class="btn" href="analyse.html">Check a message</a>
             <a class="btn btn-outline" href="learn.html">Learn about scams</a>
           </div>
+          <ul class="trust">
+            <li>Free to use</li>
+            <li>We don't keep your messages</li>
+            <li>Plain-language results</li>
+          </ul>
         </div>
 
-        <!-- Example of what the tool does: shows flagged phrases in a sample scam SMS -->
-        <div class="demo" role="group" aria-labelledby="demo-title">
-          <p class="demo-label" id="demo-title">Example: a message we checked</p>
-          <p class="sms">
-            "Your parcel is on hold. <mark>Pay $2.10 within 12 hours</mark> or it will be returned.
-            Confirm your NRIC and card number at <mark>sg-post-delivery.top/pay</mark>"
-          </p>
-          <ul class="reasons">
-            <li>Creates pressure with a short deadline</li>
-            <li>The link is not an official postal website</li>
-            <li>Asks for your ID and card details</li>
-          </ul>
-          <p class="verdict">Likely a scam. Do not click the link.</p>
+        <div class="hero-art" aria-hidden="true">
+          <svg class="shield" viewBox="0 0 120 140" aria-hidden="true"><path d="M60 8 108 26v40c0 34-22 56-48 66C34 122 12 100 12 66V26L60 8Z" fill="currentColor"/><path d="m40 68 14 14 28-30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="art-chip c1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Urgent deadline</span>
+          <span class="art-chip c2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Strange link</span>
+          <span class="art-chip c3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Asks for your details</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="demo-heading">
+      <div class="wrap">
+        <h2 id="demo-heading">See how a message gets checked</h2>
+        <p>Pick an example to see the warning signs, and how you can check it yourself.</p>
+        <div class="chips" id="demo-tabs" aria-label="Try another example"></div>
+        <div class="demo-xl" role="group" aria-labelledby="demo-title">
+          <div class="demo demo-main">
+            <div class="demo-bar">
+              <p class="demo-label" id="demo-title">Example: a text message</p>
+              <span class="pill pill-danger" id="demo-pill">Likely scam</span>
+            </div>
+            <div class="demo-body">
+              <p class="sms" id="demo-sms" aria-live="polite">
+                "Your parcel is on hold. <mark>Pay $2.10 within 12 hours</mark> or it will be returned.
+                Confirm your NRIC and card number at <mark>sg-post-delivery.top/pay</mark>"
+              </p>
+            </div>
+          </div>
+          <div class="card demo-why">
+            <h3 id="demo-why-title">Why it looks like a scam</h3>
+            <ul class="reasons" id="demo-reasons">
+              <li>Creates pressure with a short deadline</li>
+              <li>The link is not an official postal website</li>
+              <li>Asks for your ID and card details</li>
+            </ul>
+          </div>
+          <div class="demo-how">
+            <h3>How to check it yourself</h3>
+            <ol class="steps" id="demo-steps">
+              <li><div><p>Do not click the link or reply.</p></div></li>
+              <li><div><p>Open the postal service's official website or app yourself and look up your parcel.</p></div></li>
+              <li><div><p>Delete the message. If you shared card details, call your bank.</p></div></li>
+            </ol>
+          </div>
+          <p class="verdict" id="demo-verdict">Do not click the link.</p>
         </div>
       </div>
     </section>
@@ -66,26 +103,75 @@
       </div>
     </section>
 
+    <section class="section section-alt" aria-labelledby="flags-title">
+      <div class="wrap">
+        <h2 id="flags-title">Quick red flag check</h2>
+        <p>Tick anything that matches the message you got. This is a quick guide, not a full check.</p>
+        <div class="flags">
+          <fieldset class="flag-list card" id="flag-list">
+            <legend class="sr-only">Red flags in the message</legend>
+            <label><input type="checkbox"><span>It rushes me to act fast</span></label>
+            <label><input type="checkbox"><span>It asks for money, card details, NRIC or passwords</span></label>
+            <label><input type="checkbox"><span>It has a link or phone number I do not recognise</span></label>
+            <label><input type="checkbox"><span>It says it is from a bank, government or delivery company, but something feels off</span></label>
+            <label><input type="checkbox"><span>It asks me to keep it a secret</span></label>
+            <label><input type="checkbox"><span>It promises a prize or easy money</span></label>
+          </fieldset>
+          <div class="card flag-result">
+            <div aria-live="polite">
+              <span class="pill pill-safe" id="flag-pill">0 red flags</span>
+              <p id="flag-text">Tick anything that matches the message you received.</p>
+            </div>
+            <div class="hero-actions">
+              <a class="btn" href="analyse.html">Check a message</a>
+              <button type="button" class="btn btn-outline" id="flag-reset">Clear ticks</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" aria-labelledby="more-title">
       <div class="wrap">
         <h2 id="more-title">More ways to stay safe</h2>
         <div class="grid">
           <article class="card">
+            <span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5-10-5Z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></svg></span>
             <h3>Learning centre</h3>
             <p>Read about common scam types and test yourself with a short quiz.</p>
             <a href="learn.html">Go to the learning centre</a>
           </article>
           <article class="card">
-            <h3>Scam chatbot</h3>
+            <span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7L3 21l2-5.5A8 8 0 1 1 21 12Z"/></svg></span>
+            <h3>AI chatbot</h3>
             <p>Ask questions about scams and get answers from trusted sources.</p>
             <a href="chatbot.html">Ask a question</a>
           </article>
           <article class="card">
+            <span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.6-9-9.2C1.8 7.5 4 4 7.3 4 9.2 4 10.9 5 12 6.6 13.1 5 14.8 4 16.7 4 20 4 22.2 7.5 21 10.8 19 15.4 12 20 12 20Z"/></svg></span>
             <h3>Tell us what you think</h3>
             <p>Your anonymous feedback helps us improve the site.</p>
             <a href="feedback.html">Give feedback</a>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="scammed-title" id="scammed">
+      <div class="wrap">
+        <h2 id="scammed-title">I think I’ve been scammed</h2>
+        <p>Act quickly and try to stay calm. These steps can limit the damage.</p>
+        <ol class="steps">
+          <li><div><h3>Stop contact</h3><p>Do not reply, click or send more money. Block the sender.</p></div></li>
+          <li><div><h3>Call your bank</h3><p>Use the number on your card or in your banking app. Ask them to stop or block the payments.</p></div></li>
+          <li><div><h3>Keep the evidence</h3><p>Save screenshots, phone numbers, account numbers and receipts. Do not delete the messages.</p></div></li>
+          <li><div><h3>Report it</h3><p>File a police report if you lost money or shared your details. You can also report the scam to ScamShield.</p></div></li>
+        </ol>
+        <div class="hero-actions">
+          <a class="btn" href="https://eservices1.police.gov.sg/phub/eservices/landingpage/police-report" target="_blank" rel="noopener">File a police report</a>
+          <a class="btn btn-outline" href="https://www.scamshield.gov.sg/i-have-been-scammed/" target="_blank" rel="noopener">ScamShield: what to do</a>
+        </div>
+        <p class="help-note">Not sure if it is a scam? Call the 24/7 ScamShield helpline on 1799. Reports made on ScamShield are not police reports. These links are for Singapore.</p>
       </div>
     </section>
 
@@ -100,11 +186,14 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>ScamDetection is a student project by team We can do it!, C240 AI Essentials and Innovations, Republic Polytechnic.</p>
       <p>Results are guidance only, not professional advice.</p>
+      <p><a href="about.html#privacy">Privacy and limits</a></p>
     </div>
   </footer>
 
   <script src="js/nav.js"></script>
+  <script src="js/chat-config.js"></script>
+  <script src="js/chat-widget.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

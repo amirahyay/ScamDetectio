@@ -1,0 +1,30 @@
+{
+  "name": "scamdetectio",
+  "version": "1.0.0",
+  "description": "ScamDetection website for C240",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amirahyay/ScamDetectio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/amirahyay/ScamDetectio/issues"
+  },
+  "homepage": "https://github.com/amirahyay/ScamDetectio#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  },
+  "directories": {
+    "test": "tests"
+  },
+  "dependencies": {
+    "playwright": "^1.65.2",
+    "playwright-core": "^1.65.2"
+  }
+}
