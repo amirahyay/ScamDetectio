@@ -29,11 +29,3 @@ The website has two ways to access the chatbot:
    A chatbot button appears at the bottom-right corner of other pages. Users can click it to open the chatbot or expand it to the full `chatbot.html` page.
 
 The Botpress embed URL should be added to: `window.BOTPRESS_EMBED_URL` in `js/chat-config.js`
-
->>>>>>> 6834476 (Update website pages, layout and README)
->>>>>>>
->>>>>>
->>>>>
->>>>
->>>
->>
