@@ -4,7 +4,7 @@ const feedbackStatus = document.getElementById("feedback-status");
 const submitButton = document.getElementById("submit-btn");
 
 // Replace with your n8n Webhook URL
-const WEBHOOK_URL = "https://n8n.aailab.cloud/webhook-test/feedback-submission";
+const WEBHOOK_URL = "https://n8n.aailab.cloud/webhook/feedback-submission";
 
 feedbackForm.addEventListener("submit", async function(event) {
 
