@@ -1,3 +1,4 @@
+console.log("Feedback JS loaded successfully!");
 const feedbackForm = document.getElementById("feedback-form");
 const feedbackStatus = document.getElementById("feedback-status");
 const submitButton = document.getElementById("submit-btn");
@@ -8,6 +9,8 @@ const WEBHOOK_URL = "https://n8n.aailab.cloud/webhook-test/feedback-submission";
 feedbackForm.addEventListener("submit", async function(event) {
 
   event.preventDefault();
+  console.log("Feedback form submitted!");
+
 
   const detectionAccuracy =
     document.getElementById("detectionAccuracy").value;
