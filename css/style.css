@@ -326,3 +326,149 @@ fieldset.flag-list { min-width: 0; margin: 0; }
 .site-footer li { margin-bottom: .45rem; }
 .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .foot-bottom p { margin: 0; }
+
+
+
+/* =====================================
+   ScamDetection Statistics Dashboard
+===================================== */
+
+.statistics-section {
+  background: linear-gradient(
+    180deg,
+    #10312f 0%,
+    #102b30 55%,
+    #16233d 100%
+  );
+
+  min-height: 75vh;
+  padding: 80px 20px;
+  color: #f1f5f9;
+}
+
+/* Page heading */
+
+.statistics-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.statistics-heading h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  color: #f1f5f9;
+  margin-bottom: 15px;
+}
+
+.statistics-heading p {
+  font-size: 17px;
+  color: #cbd5e1;
+  max-width: 650px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* Statistics cards */
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.stats-card {
+  background: #17243e;
+  border: 1px solid #30465b;
+  border-radius: 20px;
+  padding: 45px 25px;
+  text-align: center;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.stats-card:hover {
+  transform: translateY(-5px);
+  border-color: #4ecdc4;
+}
+
+/* Icons */
+
+.stats-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 65px;
+  height: 65px;
+
+  background: rgba(78, 205, 196, 0.12);
+  border-radius: 50%;
+
+  font-size: 30px;
+  color: #4ecdc4;
+
+  margin-bottom: 20px;
+}
+
+/* Statistics text */
+
+.stats-card h2 {
+  font-size: 21px;
+  color: #f1f5f9;
+  margin-bottom: 20px;
+}
+
+.stats-number {
+  font-size: clamp(36px, 6vw, 55px);
+  font-weight: 800;
+  color: #4ecdc4;
+  margin-bottom: 15px;
+}
+
+.stats-description {
+  font-size: 14px;
+  color: #aebed0;
+}
+
+/* Feedback button section */
+
+.statistics-footer {
+  text-align: center;
+  margin-top: 55px;
+}
+
+.statistics-footer p {
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #f1f5f9;
+}
+
+/* Status message */
+
+#stats-status {
+  text-align: center;
+  margin-top: 20px;
+  color: #f1f5f9;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 650px) {
+  .statistics-section {
+    padding: 55px 15px;
+  }
+
+  .stats-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .stats-card {
+    padding: 35px 20px;
+  }
+}

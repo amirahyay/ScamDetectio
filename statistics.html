@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Feedback Statistics | ScamDetection</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">ScamDetection</a>
+
+    <button class="nav-toggle"
+            aria-expanded="false"
+            aria-controls="nav-list">
+      Menu
+    </button>
+
+    <nav aria-label="Main">
+      <ul class="nav-list" id="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="analyse.html">Check a message</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="chatbot.html">Ask the chatbot</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+        <li>
+          <a href="statistics.html" aria-current="page">
+            Statistics
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="statistics-section">
+    <div class="wrap">
+
+      <div class="statistics-heading">
+        <h1>Feedback Statistics</h1>
+        <p>
+          See how users rate their experience with ScamDetection.
+          All feedback is collected anonymously.
+        </p>
+      </div>
+
+      <div class="stats-container">
+
+        <div class="stats-card">
+          <div class="stats-icon" aria-hidden="true">★</div>
+          <h2>Total Feedback</h2>
+          <p class="stats-number" id="total-feedback">
+            Loading...
+          </p>
+          <p class="stats-description">
+            Feedback submissions received
+          </p>
+        </div>
+
+        <div class="stats-card">
+          <div class="stats-icon" aria-hidden="true">✓</div>
+          <h2>Average Rating</h2>
+          <p class="stats-number" id="average-rating">
+            Loading...
+          </p>
+          <p class="stats-description">
+            Average user experience rating
+          </p>
+        </div>
+
+      </div>
+
+      <p id="stats-status"
+         role="status"
+         aria-live="polite"></p>
+
+      <div class="statistics-footer">
+        <p>Help us improve ScamDetection!</p>
+        <a class="btn" href="feedback.html">
+          Give Feedback
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Results are guidance only, not professional advice.</p>
+    <p>
+      <a href="about.html#privacy">Privacy and limits</a>
+    </p>
+  </div>
+</footer>
+
+<script src="js/nav.js"></script>
+<script src="js/statistics.js"></script>
+
+</body>
+</html>
