@@ -1,6 +1,5 @@
 // Floating AI chat, shared by every page. Add <script src="js/chat-widget.js"></script> before </body>.
-// The Botpress URL is set in js/chat-config.js (load that file first).
-const BOTPRESS_EMBED_URL = window.BOTPRESS_EMBED_URL || "";
+// The Botpress embed is configured in js/chat-config.js (load that file first).
 
 (function () {
   if (document.querySelector("[data-no-chat]")) return; // chatbot.html already is the chat
@@ -15,7 +14,7 @@ const BOTPRESS_EMBED_URL = window.BOTPRESS_EMBED_URL || "";
           <button type="button" class="chat-btn" id="chat-close">Close</button>
         </div>
       </header>
-      <div class="chat-body" id="chat-slot"></div>
+      <div class="chat-body chat-webchat" id="bp-embedded-webchat" aria-busy="false"></div>
       <p class="chat-foot">AI can make mistakes. Check with the official organisation before you act.</p>
     </section>
     <button type="button" class="chat-fab" id="chat-fab" aria-expanded="false" aria-controls="chat-panel" aria-label="Chat with AI">
@@ -32,19 +31,44 @@ const BOTPRESS_EMBED_URL = window.BOTPRESS_EMBED_URL || "";
 
   const panel = root.querySelector("#chat-panel");
   const fab = root.querySelector("#chat-fab");
-  const slot = root.querySelector("#chat-slot");
+  const slot = root.querySelector("#bp-embedded-webchat");
+  let webchatReady = false;
+  let webchatLoading = false;
 
-  if (BOTPRESS_EMBED_URL) {
-    slot.innerHTML = '<iframe class="chat-frame" title="AI chatbot" src="' + BOTPRESS_EMBED_URL + '"></iframe>';
-  } else {
-    slot.innerHTML = '<p class="chat-bubble">Hi! I can answer questions about common scams and how to stay safe.</p>' +
-      '<p class="chat-bubble chat-bubble-note">The chatbot is still being connected. Check back soon.</p>';
+  function showLoadError(error) {
+    webchatLoading = false;
+    slot.setAttribute("aria-busy", "false");
+    const message = document.createElement("p");
+    message.className = "chat-bubble chat-bubble-note";
+    message.setAttribute("role", "alert");
+    message.textContent = "The chatbot could not be loaded. Close and reopen the chat to try again.";
+    slot.replaceChildren(message);
+    console.error("Failed to load Botpress Webchat.", error);
+  }
+
+  function loadWebchat() {
+    if (webchatReady || webchatLoading) return;
+    webchatLoading = true;
+    slot.setAttribute("aria-busy", "true");
+    slot.replaceChildren();
+
+    if (typeof window.loadBotpressWebchat !== "function") {
+      showLoadError(new Error("Botpress Webchat loader is unavailable."));
+      return;
+    }
+
+    window.loadBotpressWebchat().then(() => {
+      webchatReady = true;
+      webchatLoading = false;
+      slot.setAttribute("aria-busy", "false");
+    }).catch(showLoadError);
   }
 
   function open() {
     document.dispatchEvent(new Event("chat-open"));
     panel.hidden = false; fab.setAttribute("aria-expanded", "true"); root.classList.add("is-open");
     root.querySelector("#chat-close").focus();
+    loadWebchat();
   }
   function close() {
     panel.hidden = true; fab.setAttribute("aria-expanded", "false"); root.classList.remove("is-open"); fab.focus();

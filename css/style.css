@@ -145,27 +145,30 @@ mark { background: var(--flag); color: var(--flag-ink); padding: .1em .3em; bord
 .chat.is-open .chat-fab { display: none; }
 .chat-tip { position: absolute; right: calc(100% + .6rem); top: 50%; transform: translateY(-50%); white-space: nowrap; background: var(--ink); color: var(--on-primary); font: 700 .95rem var(--font-body); padding: .45rem .8rem; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity .15s; }
 .chat-fab:hover .chat-tip, .chat-fab:focus-visible .chat-tip { opacity: 1; }
-.chat-panel { display: flex; flex-direction: column; width: min(24rem, calc(100vw - 2rem)); height: min(34rem, calc(100dvh - 2rem)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 12px 40px rgba(18,38,63,.22); overflow: hidden; }
+.chat-panel { display: flex; flex-direction: column; width: min(24rem, calc(100vw - 2rem)); max-width: calc(100vw - 2rem); height: min(34rem, calc(100dvh - 2rem)); max-height: calc(100dvh - 2rem); min-width: 0; min-height: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 12px 40px rgba(18,38,63,.22); overflow: hidden; }
 .chat-panel[hidden] { display: none; }
 .chat.is-full { inset: .75rem; align-items: stretch; }
 .chat.is-full .chat-panel { width: 100%; height: 100%; }
-.chat-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .75rem 1rem; background: var(--primary); color: var(--on-primary); }
-.chat-head h2 { margin: 0; font-size: 1.15rem; }
-.chat-tools { display: flex; gap: .4rem; }
+.chat-head { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: .5rem; padding: .75rem 1rem; background: var(--primary); color: var(--on-primary); }
+.chat-head h2 { min-width: 0; margin: 0; font-size: 1.15rem; }
+.chat-tools { display: flex; flex: 0 0 auto; gap: .4rem; }
 .chat-btn { display: inline-flex; align-items: center; text-decoration: none; min-height: 2.5rem; padding: .3rem .8rem; border-radius: 8px; border: 2px solid var(--on-primary); background: transparent; color: var(--on-primary); font: 700 .95rem var(--font-body); cursor: pointer; }
 .chat-btn:hover { background: color-mix(in srgb, var(--on-primary) 18%, transparent); }
 .chat-head :focus-visible { outline-color: var(--on-primary); }
-.chat-body { flex: 1; overflow: auto; padding: 1rem; background: var(--paper); display: flex; flex-direction: column; gap: .6rem; }
-.chat-frame { flex: 1; width: 100%; border: 0; min-height: 0; }
+.chat-body { display: flex; flex: 1 1 0; flex-direction: column; min-width: 0; min-height: 0; gap: .6rem; overflow: hidden; padding: 0; background: var(--paper); }
+.chat-webchat { flex: 1 1 0; width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; }
+.chat-body > .chat-bubble, .chat-page-body > .chat-bubble { margin: 1rem; }
 .chat-bubble { margin: 0; max-width: 85%; background: var(--surface); border: 1px solid var(--line); border-radius: 14px 14px 14px 4px; padding: .7rem .9rem; }
 .chat-bubble-note { background: var(--flag); color: var(--flag-ink); border-color: transparent; }
-.chat-foot { margin: 0; max-width: none; padding: .6rem 1rem; font-size: .9rem; color: var(--ink-soft); border-top: 1px solid var(--line); }
-@media (max-width: 47.9rem) { .chat-tip { display: none; } }
+.chat-foot { flex: 0 0 auto; margin: 0; max-width: none; padding: .6rem 1rem; font-size: .9rem; color: var(--ink-soft); border-top: 1px solid var(--line); }
+@media (max-width: 47.9rem) {
+  .chat-tip { display: none; }
+  .chat-head { flex-wrap: wrap; }
+}
 
 /* chatbot.html */
 .chat-page { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-top: 1.5rem; }
-.chat-page-body { height: min(36rem, 70dvh); padding: 1rem; background: var(--paper); display: flex; flex-direction: column; gap: .6rem; }
-.chat-page-frame { flex: 1; width: 100%; border: 0; min-height: 0; }
+.chat-page-body { display: flex; flex-direction: column; width: 100%; height: min(36rem, 70dvh); min-width: 0; min-height: 0; gap: 0; overflow: hidden; padding: 0; background: var(--paper); }
 
 /* Icons, hero art, bigger example section, call-to-action */
 .icon { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
